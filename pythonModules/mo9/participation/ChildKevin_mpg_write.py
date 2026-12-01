@@ -11,16 +11,18 @@ def get_gallons_used():
     while (gallons_used := float(input("Enter gallons of gas:\t"))) <= 0:                    
         print("Entry must be greater than zero. Please try again.\n")
     return gallons_used
+
+def write_file(trips):
+    with open("trips.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerows(trips)
         
 def main():
     # display a welcome message
     print("The Miles Per Gallon program")
     print()
 
-def write_file(trips):
-    with open("trips.csv", "w", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerows(trips)
+
 
 
     trips= []
@@ -48,5 +50,5 @@ def write_file(trips):
 
 if __name__ == "__main__":
     main()
-    write_file()
+
 
