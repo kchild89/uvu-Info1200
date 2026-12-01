@@ -15,12 +15,17 @@ def main():
     print("The Miles Per Gallon program")
     print()
 
+    trips= []
+
     more = "y"
     while more.lower() == "y":
         miles_driven = get_miles_driven()
         gallons_used = get_gallons_used()
                                  
         mpg = round((miles_driven / gallons_used), 2)
+
+        trips.append([miles_driven, gallons_used, mpg])
+
         print(f"Miles Per Gallon:\t{mpg}")
         print()
         

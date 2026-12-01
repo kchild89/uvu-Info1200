@@ -60,6 +60,7 @@ movies = [
 with open("movies.bin", "wb") as file:
     pickle.dump(movies, file)
 
+# read (pickle) to 
 print(movies)
 with open("movies.bin", "rb") as file:
     pickle.load(file)
