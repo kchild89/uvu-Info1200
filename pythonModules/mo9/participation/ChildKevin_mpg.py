@@ -3,12 +3,12 @@
 import csv
 
 def get_miles_driven():
-    while (miles_driven := float(input("Enter miles driven:\t"))) <= 0:                    
-        print("Entry must be greater than zero. Please try again.\n")       
+    while (miles_driven := float(input("Enter miles driven:\t"))) <= 0:
+        print("Entry must be greater than zero. Please try again.\n")
     return miles_driven
 
 def get_gallons_used():
-    while (gallons_used := float(input("Enter gallons of gas:\t"))) <= 0:                    
+    while (gallons_used := float(input("Enter gallons of gas:\t"))) <= 0:
         print("Entry must be greater than zero. Please try again.\n")
     return gallons_used
 
@@ -19,11 +19,6 @@ def read_file():
         for row in reader:
             trips.append(row)
     return trips
-
-def write_file(trips):
-    with open("trips.csv", "w", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerows(trips)
 
 def display_trips(trips):
     print("Distance\tGallons\t\tMPG")
@@ -51,7 +46,6 @@ def main():
         print(f"Miles Per Gallon:\t{mpg}")
         print()
 
-        write_file(trips)
         display_trips(trips)
 
         more = input("More entries? (y or n): ")
