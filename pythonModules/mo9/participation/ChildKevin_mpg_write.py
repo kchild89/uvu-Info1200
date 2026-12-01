@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+import csv
+
 def get_miles_driven():
     while (miles_driven := float(input("Enter miles driven:\t"))) <= 0:                    
         print("Entry must be greater than zero. Please try again.\n")       
@@ -14,6 +16,12 @@ def main():
     # display a welcome message
     print("The Miles Per Gallon program")
     print()
+
+def write_file(trips):
+    with open("trips.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerows(trips)
+
 
     trips= []
 
@@ -30,9 +38,15 @@ def main():
         print()
         
         more = input("More entries? (y or n): ")
+    write_file(trips)
     
     print("Bye!")
 
+    print(trips)
+
+    
+
 if __name__ == "__main__":
     main()
+    write_file()
 
